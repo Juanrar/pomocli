@@ -29,7 +29,22 @@ pomocli [flags]
 
 Los valores también se editan desde la pantalla de configuración (`c` en la lista). Se guardan en el mismo archivo de datos y se usan en las próximas sesiones. Un flag pasado en la línea de comandos gana sobre lo guardado, pero solo para esa ejecución y sin cambiar lo guardado.
 
-`-h` muestra la ayuda. pomocli no acepta argumentos sueltos, solo flags. Las duraciones usan el formato de Go (`90s`, `25m`, `1h`). Tienen que ser mayores que cero y `-every` tiene que ser al menos 1. Si no, el programa sale con código 2.
+`-h` muestra la ayuda. El único argumento suelto que acepta es la duración del temporizador (ver abajo). Las duraciones usan el formato de Go (`90s`, `25m`, `1h`). Tienen que ser mayores que cero y `-every` tiene que ser al menos 1. Si no, el programa sale con código 2.
+
+### Temporizador suelto
+
+```
+pomocli 15
+```
+
+Arranca una cuenta regresiva de 15 minutos, sin lista de tareas. Al llegar a cero suena la alarma. No guarda nada en el historial ni cuenta para el resumen. El número son minutos. También acepta el formato de Go (`90s`, `1h30m`). No se combina con flags.
+
+| Tecla | Acción |
+|-------|--------|
+| `espacio` | Pausar o reanudar |
+| `r` | Reiniciar desde el principio |
+| `enter` | Al terminar, empezar otra vez con la misma duración |
+| `q` / `esc` / `ctrl+c` | Salir |
 
 Para probar el ciclo completo rápido:
 
