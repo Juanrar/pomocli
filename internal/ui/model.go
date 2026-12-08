@@ -56,6 +56,7 @@ type Model struct {
 	ringUntil    time.Time
 	ringID       int
 	confirmQuit  bool
+	showHelp     bool // ayuda de teclas visible en el temporizador
 }
 
 func New(st *store.Store, cfg cycle.Config, al alarm.Player, now func() time.Time, status string) Model {

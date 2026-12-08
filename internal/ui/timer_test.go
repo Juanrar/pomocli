@@ -258,3 +258,19 @@ func TestConfirmQuitClearedWhenFocusEnds(t *testing.T) {
 		t.Errorf("screen = %v", m.screen)
 	}
 }
+
+func TestTimerHelpToggle(t *testing.T) {
+	m, _, _, _ := startFocus(t, "Leer")
+	v := content(m)
+	if !contains(v, "i info") || contains(v, "cancelar") {
+		t.Fatalf("la ayuda debería arrancar oculta:\n%s", v)
+	}
+	m = press(m, key("i"))
+	if v = content(m); !contains(v, "cancelar") || !contains(v, "ocultar") {
+		t.Fatalf("i no mostró la ayuda:\n%s", v)
+	}
+	m = press(m, key("i"))
+	if v = content(m); contains(v, "cancelar") {
+		t.Fatalf("i no ocultó la ayuda:\n%s", v)
+	}
+}

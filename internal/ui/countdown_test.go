@@ -81,3 +81,14 @@ func TestClockShowsHours(t *testing.T) {
 		t.Errorf("clock = %s", got)
 	}
 }
+
+func TestCountdownHelpToggle(t *testing.T) {
+	c, _, _ := newTestCountdown(5 * time.Minute)
+	if v := cdContent(c); !contains(v, "i info") || contains(v, "reiniciar") {
+		t.Fatalf("la ayuda debería arrancar oculta:\n%s", v)
+	}
+	c, _ = cdSend(c, key("i"))
+	if v := cdContent(c); !contains(v, "reiniciar") {
+		t.Fatalf("i no mostró la ayuda:\n%s", v)
+	}
+}

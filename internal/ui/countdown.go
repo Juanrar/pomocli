@@ -23,6 +23,7 @@ type Countdown struct {
 	end       time.Time     // cuándo llega a cero si no está en pausa
 	remaining time.Duration // lo que falta, congelado mientras está en pausa
 	paused    bool
+	showHelp  bool // ayuda de teclas visible mientras corre
 	finished  bool
 	tickID    int
 	ringUntil time.Time
@@ -112,6 +113,8 @@ func (c Countdown) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 			}
 			c.remaining = c.left()
 			c.paused = true
+		case "i":
+			c.showHelp = !c.showHelp
 		case "r":
 			return c, c.start()
 		case "enter":
@@ -154,8 +157,7 @@ func (c Countdown) View() tea.View {
 		lines = append(lines, breakPhase.Render("Tiempo terminado"))
 		help = keyHelp([2]string{"enter", "otra vez"}, [2]string{"q", "salir"})
 	} else {
-		lines = append(lines, focusPhase.Render("Temporizador de "+clock(c.total)))
-		help = keyHelp([2]string{"espacio", "pausa"}, [2]string{"r", "reiniciar"}, [2]string{"q", "salir"})
+		help = timerHelp(c.showHelp, [2]string{"espacio", "pausa"}, [2]string{"r", "reiniciar"}, [2]string{"q", "salir"})
 	}
 	lines = append(lines, "")
 	if c.ringing() {

@@ -43,6 +43,7 @@ Arranca una cuenta regresiva de 15 minutos, sin lista de tareas. Al llegar a cer
 |-------|--------|
 | `espacio` | Pausar o reanudar |
 | `r` | Reiniciar desde el principio |
+| `i` | Mostrar u ocultar la ayuda de teclas |
 | `enter` | Al terminar, empezar otra vez con la misma duración |
 | `q` / `esc` / `ctrl+c` | Salir |
 
@@ -78,6 +79,7 @@ Al agregar o editar, `enter` confirma y `esc` cancela.
 |-------|--------|
 | `espacio` | Pausar o reanudar |
 | `esc` | Cancelar el foco y volver a la lista |
+| `i` | Mostrar u ocultar la ayuda de teclas |
 | `q` / `ctrl+c` | Salir (pide confirmación con `s` o `n`) |
 
 ### Descanso
@@ -86,6 +88,7 @@ Al agregar o editar, `enter` confirma y `esc` cancela.
 |-------|--------|
 | `espacio` | Pausar o reanudar |
 | `s` | Saltar el descanso |
+| `i` | Mostrar u ocultar la ayuda de teclas |
 | `esc` | Volver a la lista |
 | `q` / `ctrl+c` | Salir |
 

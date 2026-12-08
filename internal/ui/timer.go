@@ -28,6 +28,15 @@ var (
 	breakFooter = [][2]string{{"espacio", "pausa"}, {"s", "saltar"}, {"esc", "lista"}, {"q", "salir"}}
 )
 
+// timerHelp da la línea de ayuda del temporizador: las teclas completas si
+// show es true, o solo la pista "i info" en tenue.
+func timerHelp(show bool, pairs ...[2]string) string {
+	if !show {
+		return faintStyle.Render("i info")
+	}
+	return keyHelp(append(pairs, [2]string{"i", "ocultar"})...)
+}
+
 var (
 	digitBody   = lipgloss.NewStyle().Foreground(lipgloss.Color("#E0E0E0"))
 	digitShadow = lipgloss.NewStyle().Foreground(lipgloss.Color("#6C6C6C"))
@@ -163,6 +172,8 @@ func (m Model) updateTimer(msg tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 		case "s":
 			m.cycle.SkipBreak()
 			m.screen = screenWaiting
+		case "i":
+			m.showHelp = !m.showHelp
 		case "esc":
 			m = m.toList()
 		case "q", "ctrl+c":
@@ -182,6 +193,8 @@ func (m Model) updateTimer(msg tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 	switch key {
 	case "space":
 		m.togglePause(now)
+	case "i":
+		m.showHelp = !m.showHelp
 	case "esc":
 		m = m.toList()
 	case "q", "ctrl+c":
@@ -269,7 +282,7 @@ func (m Model) viewTimer() string {
 	if m.confirmQuit {
 		lines = append(lines, "¿Salir? El foco en curso se pierde. (s/n)")
 	} else {
-		lines = append(lines, keyHelp(footer...))
+		lines = append(lines, timerHelp(m.showHelp, footer...))
 	}
 	return m.place(lines...)
 }
