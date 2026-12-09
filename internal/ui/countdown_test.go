@@ -82,6 +82,18 @@ func TestClockShowsHours(t *testing.T) {
 	}
 }
 
+func TestCountdownHelpToggleKeepsDigitsInPlace(t *testing.T) {
+	for _, width := range []int{80, 81} {
+		c, _, _ := newTestCountdown(5 * time.Minute)
+		c, _ = cdSend(c, tea.WindowSizeMsg{Width: width, Height: 24})
+		before := digitsCol(t, cdContent(c))
+		c, _ = cdSend(c, tea.KeyPressMsg{Code: 'i', Text: "i"})
+		if after := digitsCol(t, cdContent(c)); after != before {
+			t.Errorf("ancho %d: los dígitos pasaron de la columna %d a la %d", width, before, after)
+		}
+	}
+}
+
 func TestCountdownHelpToggle(t *testing.T) {
 	c, _, _ := newTestCountdown(5 * time.Minute)
 	if v := cdContent(c); !contains(v, "i info") || contains(v, "reiniciar") {

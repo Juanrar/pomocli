@@ -167,8 +167,7 @@ func (c Countdown) View() tea.View {
 		lines = append(lines, warnStyle.Render(truncate(c.audioWarning, max(w-4, 1))))
 	}
 	lines = append(lines, help)
-	s := lipgloss.Place(w, c.height, lipgloss.Center, lipgloss.Center, lipgloss.JoinVertical(lipgloss.Center, lines...))
-	v := tea.NewView(s)
+	v := tea.NewView(placeLines(w, c.height, lines...))
 	v.AltScreen = true
 	v.ReportFocus = true
 	return v

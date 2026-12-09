@@ -237,8 +237,15 @@ func (m Model) progressLine() string {
 }
 
 func (m Model) place(lines ...string) string {
-	return lipgloss.Place(m.viewWidth(), m.height, lipgloss.Center, lipgloss.Center,
-		lipgloss.JoinVertical(lipgloss.Center, lines...))
+	return placeLines(m.viewWidth(), m.height, lines...)
+}
+
+func placeLines(w, h int, lines ...string) string {
+	rows := make([]string, len(lines))
+	for i, l := range lines {
+		rows[i] = lipgloss.PlaceHorizontal(w, lipgloss.Center, l)
+	}
+	return lipgloss.PlaceVertical(h, lipgloss.Center, strings.Join(rows, "\n"))
 }
 
 func (m Model) viewTimer() string {

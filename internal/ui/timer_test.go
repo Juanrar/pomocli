@@ -274,3 +274,30 @@ func TestTimerHelpToggle(t *testing.T) {
 		t.Fatalf("i no ocultó la ayuda:\n%s", v)
 	}
 }
+
+// digitsCol da la columna donde empieza la primera fila de los dígitos grandes.
+func digitsCol(t *testing.T, view string) int {
+	t.Helper()
+	for _, line := range strings.Split(view, "\n") {
+		if strings.Contains(line, "█") {
+			return len([]rune(line)) - len([]rune(strings.TrimLeft(line, " ")))
+		}
+	}
+	t.Fatalf("no hay dígitos grandes en:\n%s", view)
+	return 0
+}
+
+// Si los dígitos se corren una columna al cambiar la ayuda, el renderer usa
+// modo inserción (IRM), que la consola de Windows ignora, y la hora se desplaza
+// y deja restos en pantalla.
+func TestTimerHelpToggleKeepsDigitsInPlace(t *testing.T) {
+	for _, width := range []int{80, 81} {
+		m, _, _, _ := startFocus(t, "Leer")
+		m, _ = send(m, tea.WindowSizeMsg{Width: width, Height: 24})
+		before := digitsCol(t, content(m))
+		m = press(m, key("i"))
+		if after := digitsCol(t, content(m)); after != before {
+			t.Errorf("ancho %d: los dígitos pasaron de la columna %d a la %d", width, before, after)
+		}
+	}
+}
